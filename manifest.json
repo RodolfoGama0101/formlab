@@ -1,15 +1,23 @@
 {
   "name": "FormLab",
-  "version": "1.0",
-  "description": "Gera dados de teste para preencher formulários",
+  "version": "1.1.0",
+  "description": "Gera dados de teste brasileiros para formulários: nome, CPF, CNPJ, telefone, e-mail e nascimento.",
   "manifest_version": 3,
   "action": {
-    "default_popup": "index.html"
+    "default_popup": "index.html",
+    "default_title": "FormLab",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
   },
   "content_security_policy": {
     "extension_pages": "script-src 'self'; object-src 'self';"
   },
   "icons": {
-      "128": "icons/icon128.png"
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
   }
 }

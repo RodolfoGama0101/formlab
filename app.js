@@ -1,131 +1,194 @@
-document.getElementById('gerar-cpf').addEventListener('click', function () {
-    const cpf = gerarCPF();
-    document.getElementById('cpf').value = cpf;
+import * as g from './geradores.js';
 
-    copiarCPF();
-});
+const CHAVE = 'formlab';
+const DURACAO_AVISO = 1500;
 
-document.getElementById('gerar-nome').addEventListener('click', function () {
-    nomeAleatorio().then(nome => {
-        document.getElementById('nome').value = nome;
+// `variantes` são as opções do campo (a primeira é a padrão); `pontuado` indica que
+// a opção "Copiar com pontuação" se aplica; `usaNomes` depende do nomes.json.
+const CAMPOS = [
+    {
+        id: 'nome',
+        rotulo: 'Nome',
+        variantes: { completo: 'Completo', primeiro: 'Primeiro' },
+        usaNomes: true,
+        gerar: (variante) => g.gerarNome(nomes, variante === 'completo'),
+    },
+    { id: 'cpf', rotulo: 'CPF', pontuado: true, gerar: g.gerarCPF },
+    { id: 'nascimento', rotulo: 'Nascimento', pontuado: true, gerar: () => g.gerarNascimento() },
+    {
+        id: 'email',
+        rotulo: 'E-mail',
+        usaNomes: true,
+        gerar: () => g.gerarEmail(estado.valores.nome),
+    },
+    {
+        id: 'telefone',
+        rotulo: 'Telefone',
+        variantes: { celular: 'Celular', fixo: 'Fixo' },
+        pontuado: true,
+        gerar: (variante) => (variante === 'fixo' ? g.gerarTelefoneFixo() : g.gerarCelular()),
+    },
+    {
+        id: 'cnpj',
+        rotulo: 'CNPJ',
+        variantes: { numerico: 'Numérico', alfanumerico: 'Alfanumérico' },
+        pontuado: true,
+        gerar: (variante) => g.gerarCNPJ(variante === 'alfanumerico'),
+    },
+];
 
-        copiarNome();
-    });
-});
+const status = document.getElementById('status');
+const estado = lerEstado();
+const nomes = await carregarNomes();
 
-document.getElementById('gerar-nome-sobrenome').addEventListener('click', function () {
-    nomeSobrenomeAleatorio().then(nomeCompleto => {
-        document.getElementById('nome').value = nomeCompleto;
-
-        copiarNome();
-    });
-});
-
-document.getElementById('gerar-telefone').addEventListener('click', function () {
-    const telefone = gerarNumTelefone();
-    document.getElementById('telefone').value = telefone;
-
-    copiarTelefone();
-});
-
-document.getElementById('gerar-telefone-celular').addEventListener('click', function () {
-    const telefone = gerarNumTelefoneCelular();
-    document.getElementById('telefone').value = telefone;
-
-    copiarTelefone();
-});
-
-function gerarCPF() {
-    const gerarDigito = (base, fator) => {
-        let soma = 0;
-        for (let i = 0; i < base.length; i++) {
-            soma += parseInt(base[i]) * fator--;
-        }
-        const resto = soma % 11;
-        return resto < 2 ? '0' : (11 - resto).toString();
+// O popup fecha ao clicar na página. Guardar os valores permite colar um campo,
+// reabrir e continuar com a mesma pessoa.
+function lerEstado() {
+    let salvo;
+    try {
+        salvo = JSON.parse(localStorage.getItem(CHAVE));
+    } catch {
+        // Estado corrompido: recomeça do zero.
+    }
+    return {
+        pontuacao: salvo?.pontuacao ?? true,
+        variantes: { ...salvo?.variantes },
+        valores: { ...salvo?.valores },
     };
-
-    let cpf = '';
-    for (let i = 0; i < 9; i++) {
-        cpf += Math.floor(Math.random() * 10);
-    }
-
-    cpf += gerarDigito(cpf, 10);
-    cpf += gerarDigito(cpf, 11);
-
-    return cpf.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, "$1.$2.$3-$4");
 }
 
-function copiarCPF() {
-    var cpfInput = document.getElementById('cpf');
-    cpfInput.select();
-    cpfInput.setSelectionRange(0, 99999);
-    navigator.clipboard.writeText(cpfInput.value);
+const salvarEstado = () => localStorage.setItem(CHAVE, JSON.stringify(estado));
 
-    document.getElementById('pop-up-cpf').style.display = 'block';
-    setTimeout(function () {
-        document.getElementById('pop-up-cpf').style.display = 'none';
-    }, 3000);
-}
-
-function copiarNome() {
-    var nomeInput = document.getElementById('nome');
-    nomeInput.select();
-    nomeInput.setSelectionRange(0, 99999);
-    navigator.clipboard.writeText(nomeInput.value);
-
-    document.getElementById('pop-up-nome').style.display = 'block';
-    setTimeout(function () {
-        document.getElementById('pop-up-nome').style.display = 'none';
-    }, 3000);
-}
-
-async function nomeAleatorio() {
+async function carregarNomes() {
     try {
-        const response = await fetch('nomes.json');
-        const data = await response.json();
-        const nomes = data.nomes;
-        const nome = nomes[Math.floor(Math.random() * nomes.length)];
-        return nome;
-    } catch (error) {
-        console.error('Erro ao carregar o arquivo JSON:', error);
+        const resposta = await fetch('nomes.json');
+        return await resposta.json();
+    } catch (erro) {
+        console.error('Erro ao carregar nomes.json:', erro);
+        return null;
     }
 }
 
-async function nomeSobrenomeAleatorio() {
+const disponivel = (campo) => !campo.usaNomes || nomes !== null;
+
+function varianteAtual(campo) {
+    if (!campo.variantes) return undefined;
+    const escolhida = estado.variantes[campo.id];
+    return escolhida in campo.variantes ? escolhida : Object.keys(campo.variantes)[0];
+}
+
+function textoDe(campo) {
+    const valor = estado.valores[campo.id];
+    return campo.pontuado && !estado.pontuacao ? g.semPontuacao(valor) : valor;
+}
+
+function gerar(campo) {
+    estado.valores[campo.id] = campo.gerar(varianteAtual(campo));
+}
+
+function exibir(campo) {
+    limparAviso(campo);
+    const ok = disponivel(campo);
+    const texto = ok ? textoDe(campo) : 'Indisponível';
+    campo.el.querySelector('.texto').textContent = texto;
+
+    const valor = campo.el.querySelector('.valor');
+    valor.title = ok ? `Copiar ${texto}` : '';
+    valor.setAttribute('aria-label', ok ? `Copiar ${campo.rotulo}: ${texto}` : `${campo.rotulo} indisponível`);
+    campo.el.querySelectorAll('button').forEach((botao) => {
+        botao.disabled = !ok;
+    });
+    campo.el.querySelectorAll('.variantes button').forEach((botao) => {
+        botao.setAttribute('aria-pressed', String(botao.value === varianteAtual(campo)));
+    });
+}
+
+function limparAviso(campo) {
+    clearTimeout(campo.temporizador);
+    delete campo.el.dataset.aviso;
+    campo.el.querySelector('.aviso').textContent = '';
+    status.textContent = '';
+}
+
+async function copiar(campo) {
+    let copiou = true;
     try {
-        const response = await fetch('nomes.json');
-        const data = await response.json();
-        const nomes = data.nomes;
-        const sobrenomes = data.sobrenomes;
-        const nome = nomes[Math.floor(Math.random() * nomes.length)];
-        const sobrenome = sobrenomes[Math.floor(Math.random() * sobrenomes.length)];
-        return `${nome} ${sobrenome}`;
-    } catch (error) {
-        console.error('Erro ao carregar o arquivo JSON:', error);
+        await navigator.clipboard.writeText(textoDe(campo));
+    } catch (erro) {
+        console.error('Erro ao copiar:', erro);
+        copiou = false;
     }
+
+    limparAviso(campo);
+    campo.el.dataset.aviso = copiou ? 'ok' : 'erro';
+    campo.el.querySelector('.aviso').textContent = copiou ? 'Copiado' : 'Não copiou';
+    status.textContent = copiou ? `${campo.rotulo} copiado` : `Não foi possível copiar ${campo.rotulo}`;
+    campo.temporizador = setTimeout(() => limparAviso(campo), DURACAO_AVISO);
 }
 
-function gerarNumTelefone() {
-    const ddd = Math.floor(Math.random() * 90) + 10; 
-    const numero = Math.floor(Math.random() * 90000000) + 10000000; 
-    return `(${ddd}) ${numero.toString().replace(/(\d{4})(\d{4})/, "$1-$2")}`;
+function gerarECopiar(campo) {
+    gerar(campo);
+    salvarEstado();
+    exibir(campo);
+    copiar(campo);
 }
 
-function gerarNumTelefoneCelular() {
-    const ddd = Math.floor(Math.random() * 90) + 10; 
-    const numero = Math.floor(Math.random() * 90000000) + 900000000; 
-    return `(${ddd}) ${numero.toString().replace(/(\d{5})(\d{4})/, "$1-$2")}`;
+function montar(campo) {
+    campo.el = document
+        .getElementById('modelo-campo')
+        .content.cloneNode(true).firstElementChild;
+    campo.el.id = campo.id;
+    campo.el.querySelector('h2').textContent = campo.rotulo;
+
+    const grupo = campo.el.querySelector('.variantes');
+    if (campo.variantes) {
+        grupo.setAttribute('aria-label', `Tipo de ${campo.rotulo}`);
+        for (const [valor, rotulo] of Object.entries(campo.variantes)) {
+            const botao = document.createElement('button');
+            botao.type = 'button';
+            botao.value = valor;
+            botao.textContent = rotulo;
+            botao.addEventListener('click', () => {
+                estado.variantes[campo.id] = valor;
+                gerarECopiar(campo);
+            });
+            grupo.append(botao);
+        }
+    } else {
+        grupo.remove();
+    }
+
+    const botaoGerar = campo.el.querySelector('.gerar');
+    botaoGerar.title = 'Gerar outro e copiar';
+    botaoGerar.setAttribute('aria-label', `Gerar outro ${campo.rotulo} e copiar`);
+    botaoGerar.addEventListener('click', () => gerarECopiar(campo));
+    campo.el.querySelector('.valor').addEventListener('click', () => copiar(campo));
+
+    document.getElementById('campos').append(campo.el);
 }
 
-function copiarTelefone() {
-    var telefoneInput = document.getElementById('telefone');
-    telefoneInput.select();
-    telefoneInput.setSelectionRange(0, 99999);
-    navigator.clipboard.writeText(telefoneInput.value);
-
-    document.getElementById('pop-up-telefone').style.display = 'block';
-    setTimeout(function () {
-        document.getElementById('pop-up-telefone').style.display = 'none';
-    }, 3000);
+function gerarTudo() {
+    CAMPOS.filter(disponivel).forEach(gerar); // o nome vem antes do e-mail, que depende dele
+    salvarEstado();
+    CAMPOS.forEach(exibir);
 }
+
+CAMPOS.forEach(montar);
+CAMPOS.filter(disponivel).forEach((campo) => {
+    if (typeof estado.valores[campo.id] !== 'string') gerar(campo);
+});
+salvarEstado();
+CAMPOS.forEach(exibir);
+
+document.getElementById('gerar-tudo').addEventListener('click', () => {
+    gerarTudo();
+    status.textContent = 'Novos dados gerados';
+});
+
+const pontuacao = document.getElementById('pontuacao');
+pontuacao.checked = estado.pontuacao;
+pontuacao.addEventListener('change', () => {
+    estado.pontuacao = pontuacao.checked;
+    salvarEstado();
+    CAMPOS.forEach(exibir);
+});
