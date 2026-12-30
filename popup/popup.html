@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="color-scheme" content="light dark">
+    <title>FormLab</title>
+    <link rel="stylesheet" href="../estilos/base.css">
+    <link rel="stylesheet" href="popup.css">
+    <script type="module" src="popup.js"></script>
+</head>
+<body>
+    <header>
+        <img src="../icons/icon.svg" alt="" width="24" height="24">
+        <h1>FormLab</h1>
+        <button type="button" class="botao-icone" id="abrir-historico" title="Histórico" aria-label="Histórico" aria-pressed="false">
+            <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.7-6L4 8.5M4 4v4.5h4.5M12 8v4.5l3 1.5"/></svg>
+        </button>
+        <button type="button" class="botao-icone" id="abrir-opcoes" title="Opções" aria-label="Opções">
+            <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg>
+        </button>
+    </header>
+
+    <main id="dados">
+        <div role="tablist" id="abas" aria-label="Categorias"></div>
+        <div role="tabpanel" id="painel"></div>
+    </main>
+
+    <main id="historico" hidden>
+        <div class="titulo">
+            <h2>Histórico</h2>
+            <button type="button" id="limpar-historico">Limpar</button>
+        </div>
+        <ul id="pessoas-usadas"></ul>
+        <p id="historico-vazio">As pessoas que você copiar ou usar em um formulário aparecem aqui. Clique em uma para voltar a usá-la.</p>
+    </main>
+
+    <footer>
+        <label class="opcao">
+            <span>Com pontuação</span>
+            <input type="checkbox" role="switch" id="pontuacao" checked>
+        </label>
+        <div class="acoes">
+            <button type="button" id="nova-pessoa">Nova pessoa</button>
+            <button type="button" id="preencher"><span id="texto-preencher">Preencher página</span><kbd id="atalho"></kbd></button>
+        </div>
+    </footer>
+
+    <div class="sr-only" id="status" role="status"></div>
+
+    <template id="modelo-campo">
+        <div class="campo">
+            <button type="button" class="valor">
+                <span class="rotulo"></span>
+                <span class="texto"></span>
+                <span class="aviso" aria-hidden="true"></span>
+                <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4V5a1 1 0 0 1 1-1h10v1"/></svg>
+            </button>
+            <button type="button" class="botao-icone gerar">
+                <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4L4 9m0-5v5h5M4 13a8 8 0 0 0 14.3 4L20 15m0 5v-5h-5"/></svg>
+            </button>
+        </div>
+    </template>
+</body>
+</html>

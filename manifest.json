@@ -1,14 +1,31 @@
 {
   "name": "FormLab",
-  "version": "1.1.0",
-  "description": "Gera dados de teste brasileiros para formulários: nome, CPF, CNPJ, telefone, e-mail e nascimento.",
+  "version": "2.0.0",
+  "description": "Preenche formulários com dados de teste brasileiros: CPF, CNPJ, CEP real, telefone e muito mais. Tudo local.",
   "manifest_version": 3,
+  "minimum_chrome_version": "116",
+  "permissions": ["activeTab", "contextMenus", "scripting", "storage"],
   "action": {
-    "default_popup": "index.html",
+    "default_popup": "popup/popup.html",
     "default_title": "FormLab",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png"
+    }
+  },
+  "background": {
+    "service_worker": "fundo.js",
+    "type": "module"
+  },
+  "options_page": "opcoes/opcoes.html",
+  "commands": {
+    "preencher": {
+      "suggested_key": { "default": "Alt+Shift+F" },
+      "description": "Preencher a página"
+    },
+    "nova-pessoa": {
+      "suggested_key": { "default": "Alt+Shift+G" },
+      "description": "Gerar nova pessoa e preencher a página"
     }
   },
   "content_security_policy": {

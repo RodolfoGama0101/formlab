@@ -1,0 +1,139 @@
+/* Cores e elementos usados no popup e nas opções */
+
+:root {
+    color-scheme: light dark;
+    --fundo: #ffffff;
+    --realce: #f4f4f5;
+    --linha: #ececee;
+    --borda: #d9d9de;
+    --texto: #18181b;
+    --suave: #6b6b74;
+    --acao: #2f4fd0;
+    --sobre-acao: #ffffff;
+    --ok: #15803d;
+    --erro: #b91c1c;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --fundo: #18181b;
+        --realce: #27272a;
+        --linha: #2c2c30;
+        --borda: #45454c;
+        --texto: #f4f4f5;
+        --suave: #a1a1aa;
+        --acao: #93a8ff;
+        --sobre-acao: #18181b;
+        --ok: #4ade80;
+        --erro: #f87171;
+    }
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    background: var(--fundo);
+    color: var(--texto);
+    font: 14px/1.4 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+button {
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+:focus-visible {
+    outline: 2px solid var(--acao);
+    outline-offset: 1px;
+}
+
+.icone {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.botao-icone {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    color: var(--suave);
+}
+
+.botao-icone:hover,
+.botao-icone[aria-pressed='true'] {
+    background: var(--realce);
+    color: var(--texto);
+}
+
+.opcao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+}
+
+[role='switch'] {
+    appearance: none;
+    position: relative;
+    flex: none;
+    width: 32px;
+    height: 18px;
+    border-radius: 9px;
+    background: var(--suave);
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+[role='switch']::before {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--fundo);
+    transition: transform 0.15s;
+}
+
+[role='switch']:checked {
+    background: var(--acao);
+}
+
+[role='switch']:checked::before {
+    transform: translateX(14px);
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}

@@ -1,0 +1,241 @@
+body {
+    width: 400px;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 12px 12px 8px 16px;
+}
+
+h1 {
+    flex: 1;
+    margin-left: 6px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* Altura fixa: o popup não pula ao trocar de aba */
+main {
+    height: 398px;
+    overflow-y: auto;
+}
+
+[role='tablist'] {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 16px;
+    border-bottom: 1px solid var(--linha);
+}
+
+[role='tab'] {
+    margin-bottom: -1px;
+    padding: 6px 0 8px;
+    border-bottom: 2px solid transparent;
+    color: var(--suave);
+    font-size: 13px;
+}
+
+[role='tab']:hover {
+    color: var(--texto);
+}
+
+[role='tab'][aria-selected='true'] {
+    border-color: var(--texto);
+    color: var(--texto);
+    font-weight: 500;
+}
+
+#painel {
+    padding: 8px;
+}
+
+.campo {
+    display: flex;
+    gap: 2px;
+}
+
+.valor {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    height: 34px;
+    padding: 0 8px;
+    border-radius: 8px;
+    text-align: left;
+}
+
+.valor:hover {
+    background: var(--realce);
+}
+
+.rotulo {
+    flex: none;
+    width: 96px;
+    color: var(--suave);
+    font-size: 12px;
+}
+
+.texto {
+    flex: 1;
+    overflow: hidden;
+    font-variant-numeric: tabular-nums;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* O ícone de copiar só aparece quando faz falta */
+.valor .icone {
+    display: none;
+    color: var(--suave);
+}
+
+.valor:hover .icone,
+.valor:focus-visible .icone {
+    display: block;
+}
+
+.campo[data-aviso] .icone:not(.gerar .icone) {
+    display: none;
+}
+
+.aviso {
+    color: var(--ok);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.campo[data-aviso='erro'] .aviso {
+    color: var(--erro);
+}
+
+.gerar {
+    width: 34px;
+    height: 34px;
+}
+
+.nota,
+#historico-vazio {
+    padding: 8px;
+    color: var(--suave);
+    font-size: 12px;
+}
+
+/* Histórico */
+.titulo {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 16px 8px;
+    border-bottom: 1px solid var(--linha);
+    font-size: 13px;
+}
+
+h2 {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+#limpar-historico {
+    padding: 0;
+    color: var(--suave);
+}
+
+#limpar-historico:hover {
+    color: var(--texto);
+}
+
+#pessoas-usadas {
+    padding: 8px 8px 0;
+    list-style: none;
+}
+
+#historico-vazio {
+    padding: 8px 16px;
+}
+
+.usada {
+    display: block;
+    width: 100%;
+    padding: 6px 8px;
+    border-radius: 8px;
+    text-align: left;
+}
+
+.usada:hover,
+.usada[aria-current='true'] {
+    background: var(--realce);
+}
+
+.usada span {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+}
+
+.usada small {
+    display: block;
+    overflow: hidden;
+    color: var(--suave);
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Rodapé */
+footer {
+    padding: 0 16px 14px;
+    border-top: 1px solid var(--linha);
+}
+
+footer .opcao {
+    padding: 10px 0;
+    color: var(--suave);
+    font-size: 13px;
+}
+
+.acoes {
+    display: flex;
+    gap: 8px;
+}
+
+.acoes button {
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 8px;
+    background: var(--realce);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+#nova-pessoa:hover {
+    background: var(--linha);
+}
+
+#preencher {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    background: var(--acao);
+    color: var(--sobre-acao);
+}
+
+#preencher:hover {
+    opacity: 0.9;
+}
+
+#preencher:disabled {
+    cursor: default;
+}
+
+#preencher kbd {
+    font: inherit;
+    font-size: 11px;
+    font-weight: 400;
+    opacity: 0.75;
+}

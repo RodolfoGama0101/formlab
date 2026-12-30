@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Opções do FormLab</title>
+    <link rel="icon" href="../icons/icon.svg">
+    <link rel="stylesheet" href="../estilos/base.css">
+    <link rel="stylesheet" href="opcoes.css">
+    <script type="module" src="opcoes.js"></script>
+</head>
+<body>
+    <header>
+        <img src="../icons/icon.svg" alt="" width="28" height="28">
+        <h1>Opções do FormLab</h1>
+        <span id="status" role="status"></span>
+    </header>
+
+    <main>
+        <section>
+            <h2>Dados gerados</h2>
+            <p class="ajuda">Valem a partir da próxima pessoa.</p>
+            <label class="linha">
+                <span>Estado</span>
+                <select id="uf"><option value="">Qualquer um</option></select>
+            </label>
+            <div class="linha">
+                <span id="rotulo-idade">Idade</span>
+                <span class="idades" role="group" aria-labelledby="rotulo-idade">
+                    <input type="number" id="idadeMin" min="0" max="110" aria-label="Idade mínima">
+                    a
+                    <input type="number" id="idadeMax" min="0" max="110" aria-label="Idade máxima">
+                    anos
+                </span>
+            </div>
+            <label class="linha">
+                <span>Domínio dos e-mails<small>O padrão, example.com, não chega a ninguém. Use um domínio seu para receber as mensagens.</small></span>
+                <input type="text" id="dominio" placeholder="example.com" spellcheck="false" autocomplete="off">
+            </label>
+            <label class="linha">
+                <span>Senha fixa<small>Em branco, cada pessoa recebe uma diferente. Não use uma senha sua: ela aparece no popup.</small></span>
+                <input type="text" id="senhaFixa" placeholder="Aleatória" spellcheck="false" autocomplete="off">
+            </label>
+        </section>
+
+        <section>
+            <h2>Preenchimento</h2>
+            <label class="linha opcao">
+                <span>Manter o que já está preenchido</span>
+                <input type="checkbox" role="switch" id="manterPreenchidos">
+            </label>
+            <label class="linha opcao">
+                <span>Aceitar termos e caixas obrigatórias</span>
+                <input type="checkbox" role="switch" id="aceitarTermos">
+            </label>
+        </section>
+
+        <section>
+            <h2>Campos personalizados</h2>
+            <p class="ajuda">Para campos que o FormLab não reconhece. Compara com o rótulo, o nome e o id do campo, e vale antes da detecção automática.</p>
+            <div id="regras"></div>
+            <button type="button" class="secundario" id="nova-regra">Adicionar campo</button>
+        </section>
+
+        <section>
+            <h2>Atalhos</h2>
+            <dl id="atalhos"></dl>
+            <button type="button" class="secundario" id="alterar-atalhos">Alterar atalhos</button>
+        </section>
+
+        <p class="ajuda">Tudo fica neste navegador. O FormLab não envia nenhum dado e só acessa uma página quando você manda preencher.</p>
+    </main>
+
+    <template id="modelo-regra">
+        <div class="regra">
+            <input type="text" class="contem" placeholder="Ex.: matrícula" aria-label="Quando o campo contém">
+            <select class="campo" aria-label="Preencher com"><option value="">Texto fixo</option></select>
+            <input type="text" class="texto" placeholder="Texto" aria-label="Texto fixo">
+            <button type="button" class="botao-icone remover" title="Remover" aria-label="Remover campo">
+                <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+        </div>
+    </template>
+</body>
+</html>

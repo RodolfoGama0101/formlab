@@ -1,0 +1,139 @@
+body {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 40px 24px 64px;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 32px;
+}
+
+h1 {
+    flex: 1;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+#status {
+    color: var(--ok);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+#status.erro {
+    color: var(--erro);
+}
+
+section {
+    margin-bottom: 40px;
+}
+
+h2 {
+    margin-bottom: 4px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.ajuda,
+small {
+    color: var(--suave);
+    font-size: 13px;
+}
+
+.linha {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    min-height: 52px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--linha);
+}
+
+small {
+    display: block;
+}
+
+input:not([type='checkbox']),
+select {
+    height: 34px;
+    padding: 0 10px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    background: var(--fundo);
+    color: var(--texto);
+    font: inherit;
+}
+
+.linha > input:not([type='checkbox']),
+.linha > select {
+    flex: none;
+    width: 220px;
+}
+
+input:user-invalid,
+input[aria-invalid='true'] {
+    border-color: var(--erro);
+}
+
+.idades {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.idades input {
+    width: 68px;
+}
+
+.regra {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 32px;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.regra input,
+.regra select {
+    min-width: 0;
+}
+
+/* Sem texto fixo, a lista ocupa as duas colunas */
+.regra:has(.texto[hidden]) .campo {
+    grid-column: span 2;
+}
+
+.secundario {
+    height: 34px;
+    margin-top: 12px;
+    padding: 0 14px;
+    border-radius: 8px;
+    background: var(--realce);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.secundario:hover {
+    background: var(--linha);
+}
+
+#regras:empty + .secundario {
+    margin-top: 12px;
+}
+
+dl {
+    margin: 0;
+}
+
+dl .linha {
+    min-height: 44px;
+}
+
+dd {
+    margin: 0;
+    color: var(--suave);
+}
